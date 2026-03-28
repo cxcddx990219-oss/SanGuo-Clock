@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>十二字真言时钟</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            /* 关键：允许按住整个页面拖拽 */
+            -webkit-app-region: drag; 
+            font-family: "楷体", "KaiTi", serif; /* 换回更有意境的楷体 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: transparent; /* 确保背景透明 */
+        }
+
+        .clock-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            background-color: #f4f1ea; /* 宣纸质感的底色 */
+            border: 8px solid #3b2a1a;
+            border-radius: 50%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5), inset 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        /* 隐藏的中心装饰 */
+        .meme-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            color: rgba(59, 42, 26, 0.2);
+            text-align: center;
+            line-height: 1.5;
+            pointer-events: none;
+        }
+
+        .center-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            background-color: #8b0000;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .char {
+            position: absolute;
+            font-size: 28px;
+            font-weight: bold;
+            color: #332115;
+            transform: translate(-50%, -50%);
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-radius: 4px;
+        }
+
+        .hour-hand { width: 8px; height: 90px; margin-left: -4px; background-color: #3b2a1a; z-index: 7; }
+        .minute-hand { width: 6px; height: 130px; margin-left: -3px; background-color: #5c4033; z-index: 8; }
+        .second-hand { width: 3px; height: 150px; margin-left: -1.5px; background-color: #8b0000; z-index: 9; }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container" id="clock">
+        <div class="meme-bg">骄兵必败<br>胜兵必骄</div>
+        <div class="hand hour-hand" id="hour"></div>
+        <div class="hand minute-hand" id="minute"></div>
+        <div class="hand second-hand" id="second"></div>
+        <div class="center-dot"></div>
+    </div>
+
+    <script>
+        const chars = ["骄", "兵", "必", "败", "兵", "必", "哀", "兵", "必", "胜", "兵", "必"];
+        const clock = document.getElementById('clock');
+        const radius = 135; 
+        const center = 175; 
+
+        chars.forEach((char, index) => {
+            const charDiv = document.createElement('div');
+            charDiv.className = 'char';
+            charDiv.innerText = char;
+            const angleRad = (index * 30 - 90) * (Math.PI / 180);
+            charDiv.style.left = `${center + radius * Math.cos(angleRad)}px`;
+            charDiv.style.top = `${center + radius * Math.sin(angleRad)}px`;
+            clock.appendChild(charDiv);
+        });
+
+        function updateClock() {
+            const now = new Date();
+            const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+            document.getElementById('hour').style.transform = `rotate(${(h % 12) * 30 + (m / 60) * 30}deg)`;
+            document.getElementById('minute').style.transform = `rotate(${m * 6 + (s / 60) * 6}deg)`;
+            document.getElementById('second').style.transform = `rotate(${s * 6}deg)`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
